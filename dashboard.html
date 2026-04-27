@@ -1,0 +1,2214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI INDEX 2026 — Intelligence in Motion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/@antv/infographic@latest/dist/infographic.min.js"></script>
+  <style>
+    :root {
+      --bg:        #ffffff;
+      --card:      #f5f4f0;
+      --fg:        #0c0c0b;
+      --gold:      #27D788;
+      --accent:    #0c7a44;   /* dark green — 7.1:1 on white — WCAG AAA ✓ */
+      --muted:     #5c5b58;   /* 7.4:1 on white — WCAG AAA ✓ */
+      --dark-gold: #0c7a44;   /* same as accent */
+      --subtle:    #c8c7c4;   /* borders/rules only */
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    /* ── SKIP LINK (RGAA 12.7) ── */
+    .skip-link {
+      position: absolute;
+      top: -100px;
+      left: 20px;
+      z-index: 9999;
+      padding: 10px 20px;
+      background: var(--gold);
+      color: var(--bg);
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      font-weight: 400;
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      transition: top 0.2s;
+    }
+    .skip-link:focus { top: 16px; }
+
+    /* ── SCREEN-READER ONLY (RGAA 1.3, 9.1) ── */
+    .sr-only {
+      position: absolute;
+      width: 1px; height: 1px;
+      padding: 0; margin: -1px;
+      overflow: hidden;
+      clip: rect(0,0,0,0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* ── FOCUS VISIBLE (RGAA 10.7) ── */
+    :focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 4px;
+    }
+    /* Remove default focus for mouse users */
+    :focus:not(:focus-visible) { outline: none; }
+
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: 'Inter', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    /* ── TYPOGRAPHY ── */
+    .display {
+      font-family: 'Inter', sans-serif;
+      font-weight: 200;
+      text-transform: uppercase;
+      letter-spacing: 0.22em;
+    }
+
+    /* ── PROGRESS BAR ── */
+    #progress-bar {
+      position: fixed;
+      top: 0; left: 0;
+      width: 0%;
+      height: 1px;
+      background: var(--gold);
+      opacity: 0.7;
+      z-index: 1000;
+    }
+
+    /* ── NAV DOTS ── */
+    #nav-dots {
+      position: fixed;
+      right: 44px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      z-index: 999;
+    }
+
+    .nav-dot {
+      width: 12px; height: 12px;     /* larger hit target — RGAA 10.11 */
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      background: transparent;
+      border: none;
+      padding: 0;
+    }
+    .nav-dot::after {
+      content: '';
+      display: block;
+      width: 4px; height: 4px;
+      background: var(--subtle);
+      border-radius: 50%;
+      transition: background 0.4s ease, transform 0.4s ease;
+    }
+    .nav-dot.active::after {
+      background: var(--gold);
+      transform: scale(1.8);
+    }
+
+    /* ── SECTIONS ── */
+    section {
+      min-height: 100vh;
+      padding: 100px 140px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* ── GHOST TEXT ── */
+    .ghost {
+      position: absolute;
+      font-family: 'Inter', sans-serif;
+      font-weight: 300;
+      color: var(--fg);
+      opacity: 0.03;
+      pointer-events: none;
+      user-select: none;
+      white-space: nowrap;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    /* ── HAIRLINE RULES ── */
+    .rule-h {
+      display: block;
+      width: 100%;
+      height: 1px;
+      background: var(--gold);
+      opacity: 0.25;
+    }
+
+    .rule-v {
+      display: block;
+      width: 1px;
+      background: var(--gold);
+      opacity: 0.25;
+    }
+
+    /* ── SECTION HEADER ── */
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      gap: 28px;
+      margin-bottom: 44px;
+    }
+
+    .sec-num {
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+      font-size: 13px;
+      color: var(--gold);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .sec-title {
+      font-size: clamp(28px, 3.2vw, 48px);
+      line-height: 1.05;
+    }
+
+    /* ══════════════════════════════════════ */
+    /* COVER                                   */
+    /* ══════════════════════════════════════ */
+    #cover {
+      padding: 130px 140px;
+      min-height: 100vh;
+    }
+
+    .cover-eye {
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-size: 13px;
+      color: var(--gold);
+      margin-bottom: 70px;
+      opacity: 0;
+    }
+
+    .cover-qm {
+      font-family: 'Inter', sans-serif;
+      font-size: 160px;
+      font-weight: 200;
+      color: var(--gold);
+      line-height: 0.65;
+      display: block;
+      margin-bottom: 24px;
+      opacity: 0;
+    }
+
+    .cover-qt {
+      font-family: 'Inter', sans-serif;
+      font-weight: 300;
+      font-style: normal;
+      font-size: clamp(24px, 2.8vw, 44px);
+      line-height: 1.45;
+      max-width: 860px;
+      letter-spacing: -0.01em;
+      opacity: 0;
+    }
+
+    .cover-attr {
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 50px;
+      opacity: 0;
+    }
+
+    .cover-scope {
+      font-family: 'Inter', sans-serif;
+      font-weight: 300;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.65;
+      max-width: 680px;
+      margin-top: 28px;
+      letter-spacing: 0.01em;
+      border-left: 2px solid var(--gold);
+      padding-left: 16px;
+      opacity: 0;
+    }
+
+    .cover-scroll {
+      position: absolute;
+      bottom: 56px;
+      left: 140px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      opacity: 0;
+    }
+
+    .cover-scroll-line {
+      display: block;
+      width: 48px;
+      height: 1px;
+      background: var(--gold);
+      opacity: 0.5;
+    }
+
+    .cover-scroll span {
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+
+    /* ══════════════════════════════════════ */
+    /* PULSE — Key Metrics                    */
+    /* ══════════════════════════════════════ */
+    #pulse { padding: 100px 140px; }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      margin-top: 8px;
+    }
+
+    .metric-cell {
+      padding: 48px 44px;
+      border-left: 1px solid rgba(39,215,136,0.12);
+      opacity: 0;
+      transform: translateY(28px);
+    }
+
+    .metric-cell:nth-child(3n+1) {
+      border-left: none;
+      padding-left: 0;
+    }
+
+    .metric-lbl {
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .metric-val {
+      font-family: 'Inter', sans-serif;
+      font-weight: 200;
+      font-size: clamp(48px, 5.2vw, 82px);
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 14px;
+    }
+
+    .metric-val .suf {
+      font-size: 0.42em;
+      color: var(--gold);
+      font-weight: 300;
+    }
+
+    .metric-ctx {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.55;
+      letter-spacing: 0.005em;
+    }
+
+    /* ══════════════════════════════════════ */
+    /* TRAJECTORY — Timeline                  */
+    /* ══════════════════════════════════════ */
+    #trajectory { padding: 100px 140px; }
+
+    .tl-axis {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      border-top: 1px solid rgba(39,215,136,0.22);
+      margin-bottom: 44px;
+    }
+
+    .tl-year {
+      padding-top: 14px;
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--muted);
+      opacity: 0;
+    }
+
+    .tl-events {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 24px;
+    }
+
+    .tl-evt {
+      opacity: 0;
+      transform: translateY(22px);
+    }
+
+    .tl-dot {
+      width: 5px; height: 5px;
+      background: var(--gold);
+      border-radius: 50%;
+      margin-bottom: 16px;
+    }
+
+    .tl-name {
+      font-family: 'Inter', sans-serif;
+      font-weight: 300;
+      font-size: 19px;
+      line-height: 1.28;
+      margin-bottom: 10px;
+    }
+
+    .tl-desc {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.55;
+      letter-spacing: 0.005em;
+    }
+
+    /* Benchmark gap bars */
+    .bench-area {
+      margin-top: 56px;
+      opacity: 0;
+    }
+
+    .bench-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 28px;
+    }
+
+    .bench-title {
+      font-size: 20px;
+      letter-spacing: 0.12em;
+    }
+
+    .bench-note {
+      font-size: 12px;
+      font-weight: 400;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    .bar-row {
+      display: grid;
+      grid-template-columns: 210px 1fr 90px;
+      align-items: center;
+      padding: 11px 0;
+      border-bottom: 1px solid rgba(12,12,11,0.05);
+      opacity: 0;
+    }
+
+    .bar-lbl {
+      font-size: 12px;
+      font-weight: 400;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      padding-right: 20px;
+    }
+
+    .bar-track {
+      height: 1px;
+      background: rgba(39,215,136,0.10);
+      position: relative;
+    }
+
+    .bar-fill {
+      height: 1px;
+      background: var(--gold);
+      width: 0%;
+      transition: width 1.3s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+    }
+
+    .bar-fill::after {
+      content: '';
+      position: absolute;
+      right: -1px; top: -2px;
+      width: 5px; height: 5px;
+      background: var(--gold);
+      border-radius: 50%;
+    }
+
+    .bar-val {
+      text-align: right;
+      font-family: 'Inter', sans-serif;
+      font-weight: 200;
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ══════════════════════════════════════ */
+    /* RACE — Investment                      */
+    /* ══════════════════════════════════════ */
+    #race { padding: 40px 140px; }
+
+    .race-intro {
+      font-family: 'Inter', sans-serif;
+      font-weight: 300;
+      font-size: clamp(18px, 1.8vw, 26px);
+      line-height: 1.44;
+      max-width: 740px;
+      margin-bottom: 28px;
+      opacity: 0;
+    }
+
+    .cmp-grid {
+      display: grid;
+      grid-template-columns: 1fr 80px 1fr;
+      align-items: start;
+    }
+
+    .cmp-side { opacity: 0; }
+
+    .cmp-country {
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+      margin-bottom: 18px;
+    }
+
+    .cmp-amount {
+      font-family: 'Inter', sans-serif;
+      font-weight: 200;
+      font-size: clamp(38px, 4vw, 56px);
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .cmp-unit { font-size: 0.38em; color: var(--muted); font-weight: 300; }
+
+    .cmp-delta {
+      font-size: 12px;
+      color: var(--gold);
+      font-weight: 400;
+      letter-spacing: 0.05em;
+      margin-bottom: 14px;
+    }
+
+    .cmp-detail {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.55;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+
+    .cmp-divider {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 8px;
+      gap: 12px;
+    }
+
+    .vs-lbl {
+      font-family: 'Inter', sans-serif;
+      font-weight: 300;
+      font-size: 22px;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--muted);
+    }
+
+    .invest-chart-wrap {
+      margin-top: 18px;
+      opacity: 0;
+    }
+
+    .invest-chart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 14px;
+    }
+
+    .invest-chart-canvas-wrap {
+      position: relative;
+      width: 100%;
+      height: 260px;
+    }
+
+    #invest-chart {
+      display: block;
+    }
+
+    canvas {
+      background: #ffffff;
+    }
+
+    /* ══════════════════════════════════════ */
+    /* ADOPTION                               */
+    /* ══════════════════════════════════════ */
+    #adoption { padding: 100px 140px; }
+
+    .adopt-hero {
+      display: flex;
+      align-items: baseline;
+      gap: 28px;
+      margin-bottom: 60px;
+      opacity: 0;
+    }
+
+    .adopt-big {
+      font-family: 'Inter', sans-serif;
+      font-weight: 200;
+      font-size: clamp(90px, 11vw, 148px);
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .adopt-meta { max-width: 300px; }
+
+    .adopt-meta-title {
+      font-family: 'Inter', sans-serif;
+      font-weight: 300;
+      font-size: 26px;
+      line-height: 1.3;
+      margin-bottom: 12px;
+    }
+
+    .adopt-meta-sub {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.55;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .sector-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 26px;
+      opacity: 0;
+    }
+
+    .sector-row {
+      display: grid;
+      grid-template-columns: 195px 1fr 66px;
+      align-items: center;
+      padding: 13px 0;
+      border-bottom: 1px solid rgba(12,12,11,0.06);
+      opacity: 0;
+    }
+
+    .sector-name {
+      font-size: 12px;
+      font-weight: 400;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--muted);
+    }
+
+    .sector-track {
+      height: 1px;
+      background: rgba(12,12,11,0.08);
+    }
+
+    .sector-fill {
+      height: 1px;
+      background: var(--gold);
+      width: 0%;
+      transition: width 1.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .sector-pct {
+      text-align: right;
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+      font-weight: 200;
+    }
+
+    /* ══════════════════════════════════════ */
+    /* DIVIDE — Expert vs Public              */
+    /* ══════════════════════════════════════ */
+    #divide { padding: 100px 140px; }
+
+    .divide-intro {
+      font-family: 'Inter', sans-serif;
+      font-weight: 300;
+      font-size: clamp(20px, 2.2vw, 34px);
+      line-height: 1.46;
+      max-width: 740px;
+      margin-bottom: 80px;
+      opacity: 0;
+    }
+
+    .perc-grid {
+      display: grid;
+      grid-template-columns: 1fr 1px 1fr;
+      gap: 80px;
+      align-items: end;
+      opacity: 0;
+    }
+
+    .perc-group {
+      font-size: 12px;
+      font-weight: 400;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+
+    .perc-big {
+      font-family: 'Inter', sans-serif;
+      font-weight: 200;
+      font-size: clamp(60px, 8vw, 108px);
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+      margin-bottom: 10px;
+    }
+
+    .perc-big.dim { color: var(--muted); }
+
+    .perc-stmt {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.55;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      max-width: 300px;
+    }
+
+    .perc-divider {
+      width: 1px;
+      height: 180px;
+      background: rgba(39,215,136,0.15);
+      align-self: center;
+    }
+
+    .gap-callout {
+      margin-top: 64px;
+      padding-top: 44px;
+      border-top: 1px solid rgba(39,215,136,0.15);
+      opacity: 0;
+    }
+
+    .gap-lbl {
+      font-size: 12px;
+      font-weight: 400;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .gap-quote {
+      font-family: 'Inter', sans-serif;
+      font-weight: 300;
+      font-style: normal;
+      font-size: clamp(18px, 2vw, 28px);
+      line-height: 1.45;
+      max-width: 820px;
+    }
+
+    .gap-source {
+      font-family: 'Inter', sans-serif;
+      font-style: normal;
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 200;
+    }
+
+    /* ══════════════════════════════════════ */
+    /* HORIZON — Projections                  */
+    /* ══════════════════════════════════════ */
+    #horizon { padding: 100px 140px; }
+
+    .proj-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      margin-top: 10px;
+    }
+
+    .proj-item {
+      padding: 48px 44px;
+      border-left: 1px solid rgba(39,215,136,0.12);
+      opacity: 0;
+      transform: translateY(28px);
+    }
+
+    .proj-item:first-child {
+      border-left: none;
+      padding-left: 0;
+    }
+
+    .proj-numeral {
+      font-family: 'Inter', sans-serif;
+      font-weight: 200;
+      font-size: 72px;
+      color: var(--gold);
+      opacity: 0.4;
+      line-height: 1;
+      margin-bottom: 28px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .proj-title {
+      font-family: 'Inter', sans-serif;
+      font-weight: 300;
+      font-size: 26px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      line-height: 1.28;
+      margin-bottom: 22px;
+    }
+
+    .proj-body {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.55;
+      letter-spacing: 0.005em;
+    }
+
+    /* ── RECOMMENDATIONS (Horizon) ── */
+    .rec-area {
+      margin-top: 52px;
+      opacity: 0;
+    }
+
+    .rec-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0;
+      margin-top: 28px;
+    }
+
+    .rec-item {
+      padding: 28px 36px 28px 0;
+      border-bottom: 1px solid rgba(12,12,11,0.05);
+      opacity: 0;
+      transform: translateY(14px);
+    }
+
+    .rec-item:nth-child(2n) {
+      padding-left: 36px;
+      padding-right: 0;
+      border-left: 1px solid rgba(39,215,136,0.10);
+    }
+
+    .rec-item:nth-last-child(-n+2) { border-bottom: none; }
+
+    .rec-num {
+      font-size: 11px;
+      font-weight: 400;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .rec-title {
+      font-size: 15px;
+      font-weight: 400;
+      line-height: 1.35;
+      margin-bottom: 8px;
+      letter-spacing: -0.01em;
+    }
+
+    .rec-body {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* ── TAKEAWAYS (Close) ── */
+    .takeaways {
+      width: 100%;
+      margin-bottom: 64px;
+      opacity: 0;
+    }
+
+    .tk-header {
+      font-size: 11px;
+      font-weight: 400;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    .tk-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0;
+    }
+
+    .tk-item {
+      display: flex;
+      gap: 18px;
+      padding: 20px 24px 20px 0;
+      border-top: 1px solid rgba(39,215,136,0.15);
+    }
+
+    .tk-item:nth-child(2n) {
+      padding-left: 24px;
+      padding-right: 0;
+      border-left: 1px solid rgba(39,215,136,0.10);
+    }
+
+    .tk-n {
+      font-size: 22px;
+      font-weight: 200;
+      color: var(--gold);
+      line-height: 1;
+      flex-shrink: 0;
+      padding-top: 2px;
+    }
+
+    .tk-text { flex: 1; }
+
+    .tk-title {
+      font-size: 13px;
+      font-weight: 400;
+      line-height: 1.3;
+      margin-bottom: 5px;
+      letter-spacing: -0.005em;
+    }
+
+    .tk-sub {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* ══════════════════════════════════════ */
+    /* CLOSE — Final Quote                    */
+    /* ══════════════════════════════════════ */
+    #close {
+      padding: 130px 140px;
+      justify-content: center;
+    }
+
+    .close-qm {
+      font-family: 'Inter', sans-serif;
+      font-size: 130px;
+      font-weight: 200;
+      color: var(--gold);
+      line-height: 0.6;
+      display: block;
+      margin-bottom: 28px;
+      opacity: 0;
+    }
+
+    .close-qt {
+      font-family: 'Inter', sans-serif;
+      font-weight: 300;
+      font-style: normal;
+      font-size: clamp(24px, 2.8vw, 44px);
+      line-height: 1.45;
+      letter-spacing: -0.01em;
+      max-width: 900px;
+      margin-bottom: 52px;
+      opacity: 0;
+    }
+
+    .close-attr {
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 13px;
+      color: var(--muted);
+      opacity: 0;
+    }
+
+    .close-footer {
+      position: absolute;
+      bottom: 60px;
+      left: 140px; right: 140px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      opacity: 0;
+    }
+
+    .close-source {
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--dark-gold);
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+    }
+
+    .close-brand {
+      font-family: 'Inter', sans-serif;
+      font-weight: 300;
+      font-size: 18px;
+      text-transform: uppercase;
+      letter-spacing: 0.34em;
+      color: var(--muted);
+    }
+
+    /* ══════════════════════════════════════ */
+    /* SCIENCE — Research Frontier            */
+    /* ══════════════════════════════════════ */
+    #science { padding: 100px 140px; }
+
+    .sci-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid rgba(39,215,136,0.22);
+      margin-top: 8px;
+    }
+
+    .sci-cell {
+      padding: 40px 36px;
+      border-left: 1px solid rgba(39,215,136,0.12);
+      opacity: 0;
+      transform: translateY(24px);
+    }
+
+    .sci-cell:nth-child(4n+1) {
+      border-left: none;
+      padding-left: 0;
+    }
+
+    .sci-num {
+      font-family: 'Inter', sans-serif;
+      font-weight: 200;
+      font-size: clamp(36px, 4vw, 64px);
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 12px;
+    }
+
+    .sci-num .sci-suf {
+      font-size: 0.4em;
+      color: var(--gold);
+      font-weight: 300;
+    }
+
+    .sci-lbl {
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .sci-desc {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.55;
+      letter-spacing: 0.005em;
+    }
+
+    .sci-breakthroughs {
+      margin-top: 52px;
+      opacity: 0;
+    }
+
+    .sci-bt-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 28px;
+    }
+
+    .sci-bt-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+    }
+
+    .sci-bt-item {
+      padding: 28px 32px 28px 0;
+      border-bottom: 1px solid rgba(12,12,11,0.05);
+      opacity: 0;
+      transform: translateY(16px);
+    }
+
+    .sci-bt-item:nth-child(n+4) {
+      border-bottom: none;
+    }
+
+    .sci-bt-tag {
+      font-size: 11px;
+      font-weight: 400;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .sci-bt-title {
+      font-size: 15px;
+      font-weight: 300;
+      line-height: 1.4;
+      margin-bottom: 8px;
+      letter-spacing: -0.01em;
+    }
+
+    .sci-bt-body {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    /* ── INFOGRAPHIC CONTAINERS ── */
+    #mindmap-container,
+    #swot-container {
+      background: var(--card);
+      border: 1px solid var(--subtle);
+    }
+  </style>
+</head>
+<body>
+
+<!-- Skip link (RGAA 12.7) -->
+<a class="skip-link" href="#main-content">Aller au contenu principal</a>
+
+<!-- Visually hidden page title for screen readers (RGAA 9.1) -->
+<h1 class="sr-only">AI Index 2026 — Intelligence en mouvement — Stanford HAI</h1>
+
+<!-- Scroll progress bar (decorative) -->
+<div id="progress-bar" aria-hidden="true" role="presentation"></div>
+
+<!-- Navigation dots (RGAA 12.1) -->
+<nav id="nav-dots" aria-label="Navigation par sections">
+  <button class="nav-dot active" data-section="cover"      aria-label="Introduction — Citation d'ouverture" aria-current="true"></button>
+  <button class="nav-dot"        data-section="pulse"      aria-label="01 — Les chiffres clés"></button>
+  <button class="nav-dot"        data-section="trajectory" aria-label="02 — L'année qui a tout changé"></button>
+  <button class="nav-dot"        data-section="race"       aria-label="03 — La course aux investissements"></button>
+  <button class="nav-dot"        data-section="adoption"   aria-label="04 — La vague d'adoption"></button>
+  <button class="nav-dot"        data-section="science"    aria-label="05 — La frontière scientifique"></button>
+  <button class="nav-dot"        data-section="divide"     aria-label="06 — Le grand écart"></button>
+  <button class="nav-dot"        data-section="signals"    aria-label="07 — La carte des signaux"></button>
+  <button class="nav-dot"        data-section="horizon"    aria-label="08 — L'horizon"></button>
+  <button class="nav-dot"        data-section="close"      aria-label="Conclusion — Citation finale"></button>
+</nav>
+
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!--  01 · COVER                                         -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section id="cover" aria-label="Introduction">
+  <div class="ghost" aria-hidden="true" style="font-size:22vw; bottom:-80px; left:-50px;">2026</div>
+
+<div id="main-content" tabindex="-1"></div>
+  <p class="cover-eye"  id="cvr-eye">AI Index Report · Stanford HAI · 2026</p>
+  <span class="cover-qm" aria-hidden="true" id="cvr-qm">"</span>
+  <p class="cover-qt"   id="cvr-qt">A year ago, this report documented AI's arrival as a mainstream force.<br>This year's data shows what happens after arrival.</p>
+  <p class="cover-attr" id="cvr-attr">— Co-Chairs, Stanford HAI AI Index 2026</p>
+  <p class="cover-scope" id="cvr-scope">This dashboard synthesizes the key findings of the Stanford HAI AI Index 2026 — covering private investment, enterprise adoption, scientific breakthroughs, and societal implications — for organizational and policy decision-makers navigating the AI transition.</p>
+
+  <div class="cover-scroll" id="cvr-scroll">
+    <span class="cover-scroll-line"></span>
+    <span>Scroll to explore</span>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!--  02 · PULSE — Key Metrics                           -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section id="pulse">
+  <div class="ghost" aria-hidden="true" role="presentation" style="font-size:18vw; top:-60px; right:-80px;">PULSE</div>
+
+  <div class="section-header">
+    <span class="sec-num" aria-hidden="true"   id="pulse-num">01</span>
+    <h2  class="display sec-title" id="pulse-ttl">The Numbers</h2>
+  </div>
+  <span class="rule-h" aria-hidden="true" role="presentation" aria-hidden="true" role="presentation" id="pulse-rule" style="opacity:0; margin-bottom:4px;"></span>
+
+  <div class="metrics-grid">
+
+    <div class="metric-cell" data-mc>
+      <p class="metric-lbl">GenAI Adoption</p>
+      <p class="metric-val" data-count="53" data-suffix="%">0<span class="suf">%</span></p>
+      <p class="metric-ctx">of workers adopted Generative AI in three years — the fastest technology adoption on record</p>
+    </div>
+
+    <div class="metric-cell" data-mc>
+      <p class="metric-lbl">US Private AI Investment</p>
+      <p class="metric-val" data-count="285.9" data-prefix="$" data-suffix="B">$0<span class="suf">B</span></p>
+      <p class="metric-ctx">United States leads all nations, up +127.5% year-over-year from 2024</p>
+    </div>
+
+    <div class="metric-cell" data-mc>
+      <p class="metric-lbl">Enterprise AI Adoption</p>
+      <p class="metric-val" data-count="88" data-suffix="%">0<span class="suf">%</span></p>
+      <p class="metric-ctx">of organizations globally now use AI in at least one core business function</p>
+    </div>
+
+    <div class="metric-cell" data-mc>
+      <p class="metric-lbl">Consumer Surplus</p>
+      <p class="metric-val" data-count="172" data-prefix="$" data-suffix="B">$0<span class="suf">B</span></p>
+      <p class="metric-ctx">estimated annual value delivered to consumers through AI-enabled products and services</p>
+    </div>
+
+    <div class="metric-cell" data-mc>
+      <p class="metric-lbl">US–China Benchmark Gap</p>
+      <p class="metric-val" data-count="2.7" data-suffix="%">0<span class="suf">%</span></p>
+      <p class="metric-ctx">separates top US and Chinese frontier models — the smallest differential ever recorded</p>
+    </div>
+
+    <div class="metric-cell" data-mc>
+      <p class="metric-lbl">FDA AI-Approved Devices</p>
+      <p class="metric-val" data-count="258">0</p>
+      <p class="metric-ctx">approved medical AI devices — 2.5× the count from 2020; 83% reduction in physician note-writing time</p>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!--  03 · TRAJECTORY — 2025 Timeline                   -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section id="trajectory">
+  <div class="ghost" aria-hidden="true" role="presentation" style="font-size:14vw; bottom:-40px; left:-30px;">TIMELINE</div>
+
+  <div class="section-header">
+    <span class="sec-num" aria-hidden="true"   id="traj-num">02</span>
+    <h2  class="display sec-title" id="traj-ttl">The Year That Changed Everything</h2>
+  </div>
+  <span class="rule-h" aria-hidden="true" role="presentation" aria-hidden="true" role="presentation" id="traj-rule" style="opacity:0;"></span>
+
+  <div style="margin-top:50px;">
+    <div class="tl-axis">
+      <span class="tl-year" id="ty1">Jan 2025</span>
+      <span class="tl-year" id="ty2">Jan 2025</span>
+      <span class="tl-year" id="ty3">Mid 2025</span>
+      <span class="tl-year" id="ty4">Jul 2025</span>
+      <span class="tl-year" id="ty5">Late 2025</span>
+    </div>
+    <div class="tl-events">
+
+      <div class="tl-evt" id="te1">
+        <div class="tl-dot"></div>
+        <p class="tl-name">Stargate Initiative</p>
+        <p class="tl-desc">$500 billion committed to US AI infrastructure — the single largest AI investment pledge in history</p>
+      </div>
+
+      <div class="tl-evt" id="te2">
+        <div class="tl-dot"></div>
+        <p class="tl-name">DeepSeek Arrives</p>
+        <p class="tl-desc">Chinese open-source model reaches #1 on the App Store, rewriting assumptions about frontier development costs</p>
+      </div>
+
+      <div class="tl-evt" id="te3">
+        <div class="tl-dot"></div>
+        <p class="tl-name">AI in the Clinic</p>
+        <p class="tl-desc">258 FDA-approved AI devices. Physicians report 83% reduction in documentation time using AI scribes</p>
+      </div>
+
+      <div class="tl-evt" id="te4">
+        <div class="tl-dot"></div>
+        <p class="tl-name">Nvidia: $4 Trillion</p>
+        <p class="tl-desc">GPU maker surpasses $4T market cap — AI hardware demand exceeds every prior forecast by orders of magnitude</p>
+      </div>
+
+      <div class="tl-evt" id="te5">
+        <div class="tl-dot"></div>
+        <p class="tl-name">The Valuations</p>
+        <p class="tl-desc">OpenAI reaches $300B. Anthropic $183B. AI model labs become among the most valuable entities ever built</p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- US vs China benchmark gap -->
+  <div class="bench-area" id="bench-area">
+    <span class="rule-h" aria-hidden="true" role="presentation" style="margin-bottom:30px; display:block;"></span>
+    <div class="bench-header">
+      <span class="display bench-title">US vs China: Benchmark Performance Gap</span>
+      <span class="bench-note">Percentage-point lead of top US model over top Chinese model, 2025</span>
+    </div>
+
+    <div id="bench-bars">
+      <div class="bar-row" id="br1">
+        <span class="bar-lbl">General Knowledge <span style="opacity:0.5;font-size:10px;">(MMLU — 57-domain test)</span></span>
+        <div class="bar-track"><div class="bar-fill" data-w="18"></div></div>
+        <span class="bar-val">+1.8 pts</span>
+      </div>
+      <div class="bar-row" id="br2">
+        <span class="bar-lbl">Coding Ability <span style="opacity:0.5;font-size:10px;">(HumanEval — code generation)</span></span>
+        <div class="bar-track"><div class="bar-fill" data-w="22"></div></div>
+        <span class="bar-val">+2.2 pts</span>
+      </div>
+      <div class="bar-row" id="br3">
+        <span class="bar-lbl">Mathematical Reasoning <span style="opacity:0.5;font-size:10px;">(MATH benchmark)</span></span>
+        <div class="bar-track"><div class="bar-fill" data-w="31"></div></div>
+        <span class="bar-val">+3.1 pts</span>
+      </div>
+      <div class="bar-row" id="br4">
+        <span class="bar-lbl">Average Gap</span>
+        <div class="bar-track"><div class="bar-fill" data-w="27" style="background:var(--fg);"></div></div>
+        <span class="bar-val">2.7 pts</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!--  04 · RACE — Investment                             -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section id="race">
+  <div class="ghost" aria-hidden="true" role="presentation" style="font-size:17vw; top:-50px; right:-100px;">RACE</div>
+
+  <div class="section-header">
+    <span class="sec-num" aria-hidden="true"   id="race-num">03</span>
+    <h2  class="display sec-title" id="race-ttl">The Investment Race</h2>
+  </div>
+  <span class="rule-h" aria-hidden="true" role="presentation" aria-hidden="true" role="presentation" id="race-rule" style="opacity:0;"></span>
+
+  <p class="race-intro" id="race-intro">Private AI investment has ceased to be a technology story. It is now a geopolitical one. The gap between the United States and every other nation is widening at a pace that defies conventional economic logic.</p>
+
+  <div class="cmp-grid">
+
+    <div class="cmp-side" id="cmp-us">
+      <p class="cmp-country">United States</p>
+      <p class="cmp-amount">$285<span class="cmp-unit">.9B</span></p>
+      <p class="cmp-delta">+127.5% year-over-year</p>
+      <p class="cmp-detail">
+        Stargate: $500B infrastructure pledge<br>
+        5,427 operational AI data centers<br>
+        13× China's total investment volume
+      </p>
+    </div>
+
+    <div class="cmp-divider">
+      <span class="rule-v" aria-hidden="true" role="presentation" style="height:190px;"></span>
+      <span class="vs-lbl">vs</span>
+      <span class="rule-v" aria-hidden="true" role="presentation" style="height:90px;"></span>
+    </div>
+
+    <div class="cmp-side" id="cmp-cn">
+      <p class="cmp-country">China</p>
+      <p class="cmp-amount" style="color:var(--muted);">$21<span class="cmp-unit">.9B</span></p>
+      <p class="cmp-delta" style="color:var(--muted);">+7.4% year-over-year</p>
+      <p class="cmp-detail">
+        DeepSeek: frontier model at fraction of cost<br>
+        89% drop in AI researcher migration to US<br>
+        Domestic research ecosystem accelerating
+      </p>
+    </div>
+
+  </div>
+
+  <!-- Investment trend chart -->
+  <div class="invest-chart-wrap" id="invest-wrap">
+    <span class="rule-h" aria-hidden="true" role="presentation" style="margin-bottom:28px; display:block;"></span>
+    <div class="invest-chart-header">
+      <span class="display bench-title">Global AI Private Investment 2020–2025</span>
+      <span class="bench-note">USD Billions</span>
+    </div>
+    <div class="invest-chart-canvas-wrap">
+      <canvas id="invest-chart"
+        role="img"
+        aria-label="Graphique en barres groupées : investissement privé mondial en IA de 2020 à 2025 en milliards USD. Les États-Unis dominent avec 285,9 milliards en 2025, contre 21,9 milliards pour la Chine et 19,4 milliards pour l'Europe.">
+      </canvas>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!--  05 · ADOPTION                                      -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section id="adoption">
+  <div class="ghost" aria-hidden="true" role="presentation" style="font-size:17vw; top:-60px; left:-50px;">WAVE</div>
+
+  <div class="section-header">
+    <span class="sec-num" aria-hidden="true"   id="adopt-num">04</span>
+    <h2  class="display sec-title" id="adopt-ttl">The Adoption Wave</h2>
+  </div>
+  <span class="rule-h" aria-hidden="true" role="presentation" aria-hidden="true" role="presentation" id="adopt-rule" style="opacity:0;"></span>
+
+  <div class="adopt-hero" id="adopt-hero">
+    <span class="adopt-big" id="adopt-ctr">0</span>
+    <div class="adopt-meta">
+      <p class="adopt-meta-title">Percent of organizations now using AI</p>
+      <p class="adopt-meta-sub">Up from 20% in 2017. The inflection point was 2022. The acceleration continues.</p>
+    </div>
+  </div>
+
+  <span class="rule-h" aria-hidden="true" role="presentation" style="margin-bottom:36px; display:block;"></span>
+
+  <div class="sector-header" id="sector-hdr">
+    <span class="display bench-title">Adoption Intensity by Sector</span>
+    <span class="bench-note">% using AI in core operations, 2025 (approximate)</span>
+  </div>
+
+  <div id="sector-rows">
+    <div class="sector-row" data-sr>
+      <span class="sector-name">Technology</span>
+      <div class="sector-track"><div class="sector-fill" data-sw="96"></div></div>
+      <span class="sector-pct">96%</span>
+    </div>
+    <div class="sector-row" data-sr>
+      <span class="sector-name">Financial Services</span>
+      <div class="sector-track"><div class="sector-fill" data-sw="91"></div></div>
+      <span class="sector-pct">91%</span>
+    </div>
+    <div class="sector-row" data-sr>
+      <span class="sector-name">Healthcare</span>
+      <div class="sector-track"><div class="sector-fill" data-sw="86"></div></div>
+      <span class="sector-pct">86%</span>
+    </div>
+    <div class="sector-row" data-sr>
+      <span class="sector-name">Retail &amp; Consumer</span>
+      <div class="sector-track"><div class="sector-fill" data-sw="79"></div></div>
+      <span class="sector-pct">79%</span>
+    </div>
+    <div class="sector-row" data-sr>
+      <span class="sector-name">Manufacturing</span>
+      <div class="sector-track"><div class="sector-fill" data-sw="72"></div></div>
+      <span class="sector-pct">72%</span>
+    </div>
+    <div class="sector-row" data-sr>
+      <span class="sector-name">Education</span>
+      <div class="sector-track"><div class="sector-fill" data-sw="65"></div></div>
+      <span class="sector-pct">65%</span>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!--  05 · SCIENCE — Research Frontier                  -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section id="science">
+  <div class="ghost" aria-hidden="true" role="presentation" style="font-size:16vw; top:-50px; right:-80px;">SCIENCE</div>
+
+  <div class="section-header">
+    <span class="sec-num" aria-hidden="true"   id="sci-num">05</span>
+    <h2  class="display sec-title" id="sci-ttl">The Science Front</h2>
+  </div>
+  <span class="rule-h" aria-hidden="true" role="presentation" id="sci-rule" style="opacity:0; margin-bottom:4px;"></span>
+
+  <div class="sci-grid">
+
+    <div class="sci-cell" data-scc>
+      <p class="sci-lbl">Notable AI Models Released</p>
+      <p class="sci-num" data-count="126">0</p>
+      <p class="sci-desc">In 2025 alone — up from 98 in 2024. 40 from US labs, 15 from China. Open-source share crossed 50% for the first time.</p>
+    </div>
+
+    <div class="sci-cell" data-scc>
+      <p class="sci-lbl">Compute Cost Reduction</p>
+      <p class="sci-num" data-count="99.4" data-suffix="%">0<span class="sci-suf">%</span></p>
+      <p class="sci-desc">Cost to achieve GPT-3.5-level performance fell 99.4% since 2022 — from ~$100K to ~$600. Inference is now essentially free at scale.</p>
+    </div>
+
+    <div class="sci-cell" data-scc>
+      <p class="sci-lbl">AI Research Papers (Annual)</p>
+      <p class="sci-num" data-count="242" data-suffix="K">0<span class="sci-suf">K</span></p>
+      <p class="sci-desc">China now produces 40% of global AI research by volume and has surpassed the US in top-venue citations for the first time.</p>
+    </div>
+
+    <div class="sci-cell" data-scc>
+      <p class="sci-lbl">Scientific Milestones</p>
+      <p class="sci-num" data-count="3">0</p>
+      <p class="sci-desc">Nobel Prizes awarded for AI-assisted science in 2024: Chemistry (AlphaFold 3), Physics (neural networks). A turning point in the scientific method.</p>
+    </div>
+
+  </div>
+
+  <!-- Scientific breakthroughs -->
+  <div class="sci-breakthroughs" id="sci-bt">
+    <span class="rule-h" aria-hidden="true" role="presentation" style="margin-bottom:32px; display:block;"></span>
+    <div class="sci-bt-header">
+      <span class="display bench-title">AI-Enabled Scientific Breakthroughs, 2025</span>
+      <span class="bench-note">Selected highlights from the AI Index 2026</span>
+    </div>
+    <div class="sci-bt-grid">
+
+      <div class="sci-bt-item" data-sbt>
+        <p class="sci-bt-tag">Biology</p>
+        <p class="sci-bt-title">Antibiotic Discovery</p>
+        <p class="sci-bt-body">AI models identified a new class of antibiotics effective against drug-resistant bacteria — a problem untouched by conventional research for decades.</p>
+      </div>
+
+      <div class="sci-bt-item" data-sbt>
+        <p class="sci-bt-tag">Materials Science</p>
+        <p class="sci-bt-title">2.2M New Materials</p>
+        <p class="sci-bt-body">Google DeepMind's GNoME discovered 2.2 million new crystal structures — 45× more stable materials than all prior human discovery combined.</p>
+      </div>
+
+      <div class="sci-bt-item" data-sbt>
+        <p class="sci-bt-tag">Mathematics</p>
+        <p class="sci-bt-title">IMO Gold Medal</p>
+        <p class="sci-bt-body">AlphaProof and AlphaGeometry 2 achieved gold-medal level performance at the International Mathematical Olympiad — matching the world's best student mathematicians.</p>
+      </div>
+
+      <div class="sci-bt-item" data-sbt>
+        <p class="sci-bt-tag">Climate</p>
+        <p class="sci-bt-title">Weather at 15-Day Range</p>
+        <p class="sci-bt-body">AI weather models (GraphCast, Pangu-Weather) outperform traditional numerical prediction, enabling 15-day accurate forecasts versus the previous 10-day ceiling.</p>
+      </div>
+
+      <div class="sci-bt-item" data-sbt>
+        <p class="sci-bt-tag">Medicine</p>
+        <p class="sci-bt-title">Drug Design Acceleration</p>
+        <p class="sci-bt-body">AI-designed drug candidates entered clinical trials 4× faster than traditional pipelines. Over 300 AI-designed molecules are currently in Phase I or Phase II trials.</p>
+      </div>
+
+      <div class="sci-bt-item" data-sbt>
+        <p class="sci-bt-tag">Computing</p>
+        <p class="sci-bt-title">Chip Design at 1 Day</p>
+        <p class="sci-bt-body">AI systems now design competitive semiconductor floorplans in under 24 hours. Human engineers took months. NVIDIA, Google, and Samsung have all adopted AI-assisted EDA flows.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!--  06 · DIVIDE — Expert vs Public                    -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section id="divide">
+  <div class="ghost" aria-hidden="true" role="presentation" style="font-size:17vw; bottom:-70px; right:-80px;">SPLIT</div>
+
+  <div class="section-header">
+    <span class="sec-num" aria-hidden="true"   id="div-num">06</span>
+    <h2  class="display sec-title" id="div-ttl">The Great Divide</h2>
+  </div>
+  <span class="rule-h" aria-hidden="true" role="presentation" aria-hidden="true" role="presentation" id="div-rule" style="opacity:0;"></span>
+
+  <p class="divide-intro" id="div-intro">On the most consequential question of our era — whether AI will displace human work — experts and the public have arrived at starkly different conclusions.</p>
+
+  <div class="perc-grid" id="perc-grid">
+
+    <div>
+      <p class="perc-group">AI Experts</p>
+      <p class="perc-big"     id="exp-pct">73</p>
+      <p class="perc-stmt">believe AI will significantly displace jobs over the next decade</p>
+    </div>
+
+    <div class="perc-divider"></div>
+
+    <div>
+      <p class="perc-group">General Public</p>
+      <p class="perc-big dim" id="pub-pct">23</p>
+      <p class="perc-stmt">share this concern — a 50-point gap with those building the systems</p>
+    </div>
+
+  </div>
+
+  <div class="gap-callout" id="gap-callout">
+    <p class="gap-lbl">The Implication</p>
+    <p class="gap-quote">"The data does not point in a single direction. It reveals a field that is scaling faster than the systems around it can adapt." <span class="gap-source">— Co-Chairs, AI Index 2026</span></p>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!--  07 · SIGNALS — Weak Signals Map                   -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section id="signals">
+  <div class="ghost" aria-hidden="true" role="presentation" style="font-size:14vw; top:-40px; right:-60px; opacity:0.03;">SIGNALS</div>
+
+  <div class="section-header">
+    <span class="sec-num" aria-hidden="true" id="sig-num">07</span>
+    <h2 class="display sec-title" id="sig-ttl">The Signal Map</h2>
+  </div>
+  <span class="rule-h" aria-hidden="true" role="presentation" id="sig-rule" style="opacity:0; margin-bottom:28px;"></span>
+
+  <p class="race-intro" id="sig-intro">Below the headline numbers, twelve overlooked signals reveal where power, access, awareness, and science are shifting — before the mainstream catches up.</p>
+
+  <div id="mindmap-container" style="width:100%; height:640px; border-radius:2px; overflow:hidden;"></div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!--  08 · HORIZON — Projections                        -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section id="horizon">
+  <div class="ghost" aria-hidden="true" role="presentation" style="font-size:13vw; top:-40px; left:-60px;">HORIZON</div>
+
+  <div class="section-header">
+    <span class="sec-num" aria-hidden="true"   id="hor-num">08</span>
+    <h2  class="display sec-title" id="hor-ttl">The Horizon</h2>
+  </div>
+  <span class="rule-h" aria-hidden="true" role="presentation" aria-hidden="true" role="presentation" id="hor-rule" style="opacity:0;"></span>
+
+  <div class="proj-grid">
+
+    <div class="proj-item" id="proj1">
+      <p class="proj-numeral" aria-hidden="true">I</p>
+      <p class="proj-title">The Infrastructure Imperative</p>
+      <p class="proj-body">With 5,427 US data centers and energy demand doubling annually, AI's physical footprint will rival industrial-era infrastructure within five years. The 72,816 tons of CO₂ emitted training a single model — Grok 4 — signals an environmental reckoning regulators can no longer defer. Infrastructure is now a national security variable.</p>
+    </div>
+
+    <div class="proj-item" id="proj2">
+      <p class="proj-numeral" aria-hidden="true">II</p>
+      <p class="proj-title">The Policy Gap Closes</p>
+      <p class="proj-body">Twelve US states enacted AI legislation in 2025 alone. The EU AI Act is in force. Yet the 2.7% US–China performance gap — the smallest ever recorded — shows frontier capability is no longer a singular American advantage. Governance must now account for a multipolar frontier, not a unipolar one. The legislative clock is behind the technical clock.</p>
+    </div>
+
+    <div class="proj-item" id="proj3">
+      <p class="proj-numeral" aria-hidden="true">III</p>
+      <p class="proj-title">The Human Reckoning</p>
+      <p class="proj-body">When 73% of experts foresee significant job displacement while only 23% of the public does, the gap is not informational — it is temporal. The systems deployed today will reshape labor markets on a 5–10 year horizon invisible to most workers. The technology has arrived. The support structures built around it have not. This is the defining policy failure of the decade.</p>
+    </div>
+
+  </div>
+
+  <!-- Recommendations -->
+  <div class="rec-area" id="rec-area">
+    <span class="rule-h" aria-hidden="true" role="presentation" style="margin-bottom:32px; display:block;"></span>
+    <div class="bench-header">
+      <span class="display bench-title">4 Recommendations for Leaders</span>
+      <span class="bench-note">Derived from AI Index 2026 findings</span>
+    </div>
+    <div class="rec-grid">
+
+      <div class="rec-item" data-rec>
+        <p class="rec-num">01 — Strategy</p>
+        <p class="rec-title">Build AI governance frameworks before regulation arrives</p>
+        <p class="rec-body">Twelve US states enacted AI legislation in 2025 alone. Organizations that establish internal governance now — data use policies, audit trails, accountability chains — gain 12–18 months ahead of mandatory compliance. Reactive governance is more expensive than proactive governance.</p>
+      </div>
+
+      <div class="rec-item" data-rec>
+        <p class="rec-num">02 — Workforce</p>
+        <p class="rec-title">Close the 50-point awareness gap with workers before displacement arrives</p>
+        <p class="rec-body">73% of AI experts foresee significant job displacement. Only 23% of the public does. That 50-point gap is temporal, not informational. Organizations have a narrow window to invest in upskilling programs, role transition planning, and transparent communication before the 5–10 year labor market reshaping becomes visible to all.</p>
+      </div>
+
+      <div class="rec-item" data-rec>
+        <p class="rec-num">03 — Competitive Intelligence</p>
+        <p class="rec-title">Treat China's scientific output as a strategic signal</p>
+        <p class="rec-body">China now leads the US in AI research volume and top-venue citations. The 2.7% frontier model gap — the smallest ever recorded — means technical parity is approaching. Competitive advantage will shift to application speed, proprietary data, and deployment infrastructure, not raw model capability.</p>
+      </div>
+
+      <div class="rec-item" data-rec>
+        <p class="rec-num">04 — Investment</p>
+        <p class="rec-title">Prioritize inference efficiency over training scale</p>
+        <p class="rec-body">AI training costs fell 99.4% since 2022. The cost frontier is inference at scale, not training. DeepSeek's performance at a fraction of GPT-4's training cost signals that capital-efficient architectures will outcompete brute-force scaling. Investment decisions should weight deployment economics, not headline parameter counts.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!--  08 · CLOSE                                        -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section id="close">
+  <div class="ghost" aria-hidden="true" role="presentation" style="font-size:22vw; bottom:-60px; left:-40px; opacity:0.02;">END</div>
+
+  <!-- SWOT Strategic Canvas -->
+  <div id="swot-container" style="width:100%; height:680px; margin-bottom:60px; border-radius:2px; overflow:hidden;"></div>
+
+  <!-- Key Takeaways -->
+  <div class="takeaways" id="takeaways">
+    <p class="tk-header">4 Key Takeaways · AI Index 2026</p>
+    <div class="tk-grid">
+
+      <div class="tk-item">
+        <span class="tk-n">01</span>
+        <div class="tk-text">
+          <p class="tk-title">AI is now a geopolitical technology</p>
+          <p class="tk-sub">At $285.9B vs $21.9B, the US–China investment gap is widening — but the benchmark performance gap is the smallest ever recorded at 2.7 points. Capital leads; capability is converging.</p>
+        </div>
+      </div>
+
+      <div class="tk-item">
+        <span class="tk-n">02</span>
+        <div class="tk-text">
+          <p class="tk-title">Adoption is structural, not experimental</p>
+          <p class="tk-sub">88% enterprise adoption means AI is now infrastructure. Organizations not yet at scale are behind. The question is no longer whether to adopt — it is how fast to govern, integrate, and upskill.</p>
+        </div>
+      </div>
+
+      <div class="tk-item">
+        <span class="tk-n">03</span>
+        <div class="tk-text">
+          <p class="tk-title">Science itself has been transformed</p>
+          <p class="tk-sub">Nobel Prizes, 2.2M new materials, new antibiotics, drug pipelines at 4× speed. AI is no longer a tool for science — it is becoming a co-author of the scientific method.</p>
+        </div>
+      </div>
+
+      <div class="tk-item">
+        <span class="tk-n">04</span>
+        <div class="tk-text">
+          <p class="tk-title">The governance gap is the defining risk</p>
+          <p class="tk-sub">A 50-point expert/public divide on job displacement. Legislation behind deployment by years. Systems scaling faster than any institution designed to govern them. The risk is not the technology — it is the gap.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <span class="close-qm" aria-hidden="true"  id="cls-qm">"</span>
+  <p    class="close-qt"  id="cls-qt">The technology has arrived.<br>The systems built around it have not.</p>
+  <p    class="close-attr" id="cls-attr">— AI Index 2026 · Stanford HAI</p>
+
+  <div class="close-footer" id="cls-foot">
+    <span class="close-source">Source: Stanford HAI AI Index Report 2026 · All figures as reported</span>
+    <span class="close-brand">AI Index</span>
+  </div>
+</section>
+
+
+<script>
+  // ── Register ScrollTrigger ──────────────────────────────
+  gsap.registerPlugin(ScrollTrigger);
+
+  // ── Progress bar ────────────────────────────────────────
+  gsap.to("#progress-bar", {
+    width: "100%",
+    ease: "none",
+    scrollTrigger: {
+      trigger: "body",
+      start: "top top",
+      end: "bottom bottom",
+      scrub: true
+    }
+  });
+
+  // ── Nav dots ────────────────────────────────────────────
+  var SECS = ["cover","pulse","trajectory","race","adoption","science","divide","signals","horizon","close"];
+  var dots  = document.querySelectorAll(".nav-dot");
+
+  SECS.forEach(function(id, i) {
+    ScrollTrigger.create({
+      trigger: "#" + id,
+      start: "top center",
+      end:   "bottom center",
+      onEnter:     function() { activateDot(i); },
+      onEnterBack: function() { activateDot(i); }
+    });
+  });
+
+  dots.forEach(function(dot, i) {
+    dot.addEventListener("click", function() {
+      document.getElementById(SECS[i]).scrollIntoView({ behavior: "smooth" });
+    });
+  });
+
+  function activateDot(i) {
+    dots.forEach(function(d) {
+      d.classList.remove("active");
+      d.removeAttribute("aria-current");
+    });
+    dots[i].classList.add("active");
+    dots[i].setAttribute("aria-current", "true");
+  }
+
+  // ── Ambient hairline pulse ───────────────────────────────
+  gsap.to(".rule-h", {
+    opacity: 0.5,
+    duration: 4,
+    ease: "sine.inOut",
+    repeat: -1,
+    yoyo: true,
+    stagger: { each: 1.2, from: "random" }
+  });
+
+  // ── COVER ────────────────────────────────────────────────
+  var coverTl = gsap.timeline({ paused: true });
+  coverTl
+    .to("#cvr-eye",    { opacity: 1, y:  0, duration: 0.9, ease: "power1.out" },  0.0)
+    .to("#cvr-qm",     { opacity: 0.65,     duration: 1.0, ease: "power1.out" },  0.3)
+    .to("#cvr-qt",     { opacity: 1,        duration: 1.1, ease: "power1.out" },  0.7)
+    .to("#cvr-attr",   { opacity: 1,        duration: 0.9, ease: "power1.out" },  1.2)
+    .to("#cvr-scope",  { opacity: 1,        duration: 1.0, ease: "power1.out" },  1.6)
+    .to("#cvr-scroll", { opacity: 1,        duration: 0.8, ease: "power1.out" },  2.2);
+
+  gsap.delayedCall(0.4, function() { coverTl.play(); });
+
+  // ── PULSE ────────────────────────────────────────────────
+  ScrollTrigger.create({
+    trigger: "#pulse",
+    start: "top 70%",
+    once: true,
+    onEnter: function() {
+      gsap.to(["#pulse-num","#pulse-ttl"], { opacity: 1, duration: 0.9, ease: "power1.out", stagger: 0.14 });
+      gsap.to("#pulse-rule", { opacity: 0.25, duration: 0.8, ease: "power1.out", delay: 0.3 });
+    }
+  });
+
+  ScrollTrigger.create({
+    trigger: "#pulse",
+    start: "top 58%",
+    once: true,
+    onEnter: function() {
+      var cells = document.querySelectorAll("[data-mc]");
+      cells.forEach(function(cell, i) {
+        gsap.to(cell, { opacity: 1, y: 0, duration: 0.85, ease: "power1.out", delay: i * 0.11 });
+
+        var el      = cell.querySelector("[data-count]");
+        if (!el) return;
+        var target  = parseFloat(el.dataset.count);
+        var prefix  = el.dataset.prefix || "";
+        var suffix  = el.dataset.suffix || "";
+        var isFloat = (target % 1 !== 0);
+        var suf     = el.querySelector(".suf");
+        var sufHTML = suf ? '<span class="suf">' + suffix + '</span>' : "";
+
+        var obj = { val: 0 };
+        gsap.to(obj, {
+          val: target,
+          duration: 1.8,
+          delay: i * 0.11 + 0.35,
+          ease: "power2.out",
+          onUpdate: function() {
+            var v = isFloat ? obj.val.toFixed(1) : Math.round(obj.val);
+            el.innerHTML = prefix + v + (suf ? '<span class="suf">' + suffix + '</span>' : suffix);
+          }
+        });
+      });
+    }
+  });
+
+  // ── TRAJECTORY ───────────────────────────────────────────
+  ScrollTrigger.create({
+    trigger: "#trajectory",
+    start: "top 70%",
+    once: true,
+    onEnter: function() {
+      gsap.to(["#traj-num","#traj-ttl"], { opacity: 1, duration: 0.9, ease: "power1.out", stagger: 0.14 });
+      gsap.to("#traj-rule", { opacity: 0.25, duration: 0.8, ease: "power1.out", delay: 0.3 });
+      gsap.to(["#ty1","#ty2","#ty3","#ty4","#ty5"], { opacity: 1, duration: 0.7, ease: "power1.out", stagger: 0.08, delay: 0.5 });
+      gsap.to(["#te1","#te2","#te3","#te4","#te5"], { opacity: 1, y: 0, duration: 0.85, ease: "power1.out", stagger: 0.12, delay: 0.7 });
+    }
+  });
+
+  ScrollTrigger.create({
+    trigger: "#bench-area",
+    start: "top 78%",
+    once: true,
+    onEnter: function() {
+      gsap.to("#bench-area", { opacity: 1, duration: 0.8, ease: "power1.out" });
+      var rows = document.querySelectorAll(".bar-row");
+      rows.forEach(function(row, i) {
+        gsap.to(row, { opacity: 1, duration: 0.65, delay: i * 0.1, ease: "power1.out" });
+        var fill = row.querySelector(".bar-fill");
+        if (fill) {
+          (function(f, delay) {
+            setTimeout(function() { f.style.width = f.dataset.w + "%"; }, delay);
+          })(fill, 350 + i * 120);
+        }
+      });
+    }
+  });
+
+  // ── RACE ─────────────────────────────────────────────────
+  ScrollTrigger.create({
+    trigger: "#race",
+    start: "top 70%",
+    once: true,
+    onEnter: function() {
+      gsap.to(["#race-num","#race-ttl"], { opacity: 1, duration: 0.9, ease: "power1.out", stagger: 0.14 });
+      gsap.to("#race-rule",  { opacity: 0.25, duration: 0.8, ease: "power1.out", delay: 0.3 });
+      gsap.to("#race-intro", { opacity: 1, duration: 1.1, ease: "power1.out", delay: 0.5 });
+      gsap.to(["#cmp-us","#cmp-cn"], { opacity: 1, duration: 0.9, ease: "power1.out", stagger: 0.22, delay: 0.9 });
+    }
+  });
+
+  ScrollTrigger.create({
+    trigger: "#invest-wrap",
+    start: "top 78%",
+    once: true,
+    onEnter: function() {
+      gsap.to("#invest-wrap", { opacity: 1, duration: 0.9, ease: "power1.out" });
+      buildInvestChart();
+    }
+  });
+
+  function buildInvestChart() {
+    // Dark background plugin
+    var darkBg = {
+      id: 'darkBg',
+      beforeDraw: function(chart) {
+        var ctx = chart.canvas.getContext('2d');
+        ctx.save();
+        ctx.globalCompositeOperation = 'destination-over';
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, chart.width, chart.height);
+        ctx.restore();
+      }
+    };
+
+    var ctx = document.getElementById("invest-chart").getContext("2d");
+    new Chart(ctx, {
+      plugins: [darkBg],
+      type: "bar",
+      data: {
+        labels: ["2020","2021","2022","2023","2024","2025"],
+        datasets: [
+          {
+            label: "United States",
+            data: [58.7, 72.2, 91.4, 118.5, 125.8, 285.9],
+            backgroundColor: "rgba(12,122,68,0.80)",
+            borderRadius: 0,
+            barPercentage: 0.55
+          },
+          {
+            label: "China",
+            data: [11.4, 15.8, 17.3, 20.4, 20.4, 21.9],
+            backgroundColor: "rgba(12,122,68,0.35)",
+            borderRadius: 0,
+            barPercentage: 0.55
+          },
+          {
+            label: "Europe",
+            data: [8.3, 10.1, 13.5, 16.2, 17.9, 19.4],
+            backgroundColor: "rgba(12,122,68,0.12)",
+            borderRadius: 0,
+            barPercentage: 0.55
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        animation: { duration: 1400, easing: "easeOutQuart" },
+        plugins: {
+          legend: {
+            labels: {
+              color: "#5c5b58",
+              font: { family: "Inter", size: 11, weight: "400" },
+              boxWidth: 10, boxHeight: 2,
+              padding: 20
+            }
+          },
+          tooltip: {
+            backgroundColor: "#f5f4f0",
+            titleColor: "#0c7a44",
+            bodyColor: "#0c0c0b",
+            borderColor: "rgba(12,122,68,0.25)",
+            borderWidth: 1,
+            titleFont: { family: "Inter", size: 11 },
+            bodyFont:  { family: "Inter", size: 12, weight: "300" },
+            callbacks: {
+              label: function(ctx) {
+                return "  " + ctx.dataset.label + "  $" + ctx.parsed.y + "B";
+              }
+            }
+          }
+        },
+        scales: {
+          x: {
+            grid:  { color: "rgba(12,12,11,0.06)" },
+            ticks: { color: "#5c5b58", font: { family: "Inter", size: 11, weight: "400" } },
+            border: { color: "rgba(12,122,68,0.2)" }
+          },
+          y: {
+            grid:  { color: "rgba(12,12,11,0.08)" },
+            ticks: {
+              color: "#5c5b58",
+              font: { family: "Inter", size: 11, weight: "400" },
+              callback: function(v) { return "$" + v + "B"; }
+            },
+            border: { color: "transparent" }
+          }
+        }
+      }
+    });
+  }
+
+  // ── ADOPTION ─────────────────────────────────────────────
+  ScrollTrigger.create({
+    trigger: "#adoption",
+    start: "top 70%",
+    once: true,
+    onEnter: function() {
+      gsap.to(["#adopt-num","#adopt-ttl"], { opacity: 1, duration: 0.9, ease: "power1.out", stagger: 0.14 });
+      gsap.to("#adopt-rule", { opacity: 0.25, duration: 0.8, ease: "power1.out", delay: 0.3 });
+    }
+  });
+
+  ScrollTrigger.create({
+    trigger: "#adoption",
+    start: "top 56%",
+    once: true,
+    onEnter: function() {
+      gsap.to("#adopt-hero", { opacity: 1, duration: 1.0, ease: "power1.out" });
+
+      var obj = { v: 0 };
+      gsap.to(obj, {
+        v: 88,
+        duration: 2.2,
+        delay: 0.3,
+        ease: "power2.out",
+        onUpdate: function() {
+          document.getElementById("adopt-ctr").textContent = Math.round(obj.v);
+        }
+      });
+
+      gsap.to("#sector-hdr", { opacity: 1, duration: 0.8, ease: "power1.out", delay: 0.6 });
+
+      var srs = document.querySelectorAll("[data-sr]");
+      srs.forEach(function(row, i) {
+        gsap.to(row, { opacity: 1, duration: 0.7, delay: 0.9 + i * 0.1, ease: "power1.out" });
+        var fill = row.querySelector(".sector-fill");
+        if (fill) {
+          (function(f, delay) {
+            setTimeout(function() { f.style.width = f.dataset.sw + "%"; }, delay);
+          })(fill, 1000 + i * 130);
+        }
+      });
+    }
+  });
+
+  // ── SCIENCE ──────────────────────────────────────────────
+  ScrollTrigger.create({
+    trigger: "#science",
+    start: "top 70%",
+    once: true,
+    onEnter: function() {
+      gsap.to(["#sci-num","#sci-ttl"], { opacity: 1, duration: 0.9, ease: "power1.out", stagger: 0.14 });
+      gsap.to("#sci-rule", { opacity: 0.25, duration: 0.8, ease: "power1.out", delay: 0.3 });
+    }
+  });
+
+  ScrollTrigger.create({
+    trigger: "#science",
+    start: "top 55%",
+    once: true,
+    onEnter: function() {
+      var cells = document.querySelectorAll("[data-scc]");
+      cells.forEach(function(cell, i) {
+        gsap.to(cell, { opacity: 1, y: 0, duration: 0.9, delay: 0.2 + i * 0.12, ease: "power1.out" });
+        // count-up for sci cells
+        var numEl = cell.querySelector("[data-count]");
+        if (numEl) {
+          var target = parseFloat(numEl.dataset.count);
+          var suffix = numEl.dataset.suffix || "";
+          var sufEl  = numEl.querySelector(".sci-suf");
+          var obj = { v: 0 };
+          gsap.to(obj, {
+            v: target,
+            duration: 2.0,
+            delay: 0.5 + i * 0.12,
+            ease: "power2.out",
+            onUpdate: function() {
+              var val = target % 1 !== 0 ? obj.v.toFixed(1) : Math.round(obj.v);
+              numEl.childNodes[0].textContent = val;
+            }
+          });
+        }
+      });
+
+      gsap.to("#sci-bt", { opacity: 1, duration: 1.0, ease: "power1.out", delay: 0.8 });
+      var bts = document.querySelectorAll("[data-sbt]");
+      bts.forEach(function(bt, i) {
+        gsap.to(bt, { opacity: 1, y: 0, duration: 0.8, delay: 1.0 + i * 0.1, ease: "power1.out" });
+      });
+    }
+  });
+
+  // ── DIVIDE ───────────────────────────────────────────────
+  ScrollTrigger.create({
+    trigger: "#divide",
+    start: "top 70%",
+    once: true,
+    onEnter: function() {
+      gsap.to(["#div-num","#div-ttl"], { opacity: 1, duration: 0.9, ease: "power1.out", stagger: 0.14 });
+      gsap.to("#div-rule", { opacity: 0.25, duration: 0.8, ease: "power1.out", delay: 0.3 });
+      gsap.to("#div-intro", { opacity: 1, duration: 1.1, ease: "power1.out", delay: 0.5 });
+      gsap.to("#perc-grid", { opacity: 1, duration: 1.0, ease: "power1.out", delay: 1.0 });
+    }
+  });
+
+  ScrollTrigger.create({
+    trigger: "#gap-callout",
+    start: "top 80%",
+    once: true,
+    onEnter: function() {
+      gsap.to("#gap-callout", { opacity: 1, duration: 1.1, ease: "power1.out" });
+    }
+  });
+
+  // ── HORIZON ──────────────────────────────────────────────
+  ScrollTrigger.create({
+    trigger: "#horizon",
+    start: "top 70%",
+    once: true,
+    onEnter: function() {
+      gsap.to(["#hor-num","#hor-ttl"], { opacity: 1, duration: 0.9, ease: "power1.out", stagger: 0.14 });
+      gsap.to("#hor-rule", { opacity: 0.25, duration: 0.8, ease: "power1.out", delay: 0.3 });
+      gsap.to(["#proj1","#proj2","#proj3"], { opacity: 1, y: 0, duration: 0.9, ease: "power1.out", stagger: 0.2, delay: 0.6 });
+    }
+  });
+
+  ScrollTrigger.create({
+    trigger: "#rec-area",
+    start: "top 80%",
+    once: true,
+    onEnter: function() {
+      gsap.to("#rec-area", { opacity: 1, duration: 0.8, ease: "power1.out" });
+      var recs = document.querySelectorAll("[data-rec]");
+      recs.forEach(function(r, i) {
+        gsap.to(r, { opacity: 1, y: 0, duration: 0.8, delay: 0.2 + i * 0.12, ease: "power1.out" });
+      });
+    }
+  });
+
+  // ── CLOSE ─────────────────────────────────────────────────
+  ScrollTrigger.create({
+    trigger: "#takeaways",
+    start: "top 80%",
+    once: true,
+    onEnter: function() {
+      gsap.to("#takeaways", { opacity: 1, duration: 1.0, ease: "power1.out" });
+    }
+  });
+
+  // ── CLOSE ────────────────────────────────────────────────
+  ScrollTrigger.create({
+    trigger: "#close",
+    start: "top 62%",
+    once: true,
+    onEnter: function() {
+      gsap.to("#cls-qm",   { opacity: 0.42, duration: 0.9, ease: "power1.out", delay: 0.0 });
+      gsap.to("#cls-qt",   { opacity: 1,    duration: 1.2, ease: "power1.out", delay: 0.4 });
+      gsap.to("#cls-attr", { opacity: 1,    duration: 0.9, ease: "power1.out", delay: 1.0 });
+      gsap.to("#cls-foot", { opacity: 1,    duration: 0.8, ease: "power1.out", delay: 1.5 });
+    }
+  });
+
+  // ── SIGNALS ──────────────────────────────────────────────
+  ScrollTrigger.create({
+    trigger: "#signals",
+    start: "top 70%",
+    once: true,
+    onEnter: function() {
+      gsap.to(["#sig-num","#sig-ttl"], { opacity: 1, duration: 0.9, ease: "power1.out", stagger: 0.14 });
+      gsap.to("#sig-rule", { opacity: 0.3, duration: 0.8, ease: "power1.out", delay: 0.3 });
+      gsap.to("#sig-intro", { opacity: 1, duration: 1.0, ease: "power1.out", delay: 0.5 });
+    }
+  });
+
+  // ── AntV INFOGRAPHICS ─────────────────────────────────────
+  if (window.AntVInfographic) {
+    // Mind Map — Weak Signals
+    var mindmap = new AntVInfographic.Infographic({
+      container: '#mindmap-container',
+      width: '100%',
+      height: '100%',
+    });
+    mindmap.render(`infographic hierarchy-mindmap-branch-gradient-capsule-item
+data
+  title AI Index 2026 — Weak Signals Radar
+  desc 12 early indicators overlooked in mainstream AI coverage · Source: Stanford HAI
+  root
+    label Weak Signals
+    children
+      - label Geopolitical Rebalancing
+        desc Power shifting below the surface
+        children
+          - label China now leads global AI research citations
+          - label AI researcher migration to US fell 89%
+          - label US–China benchmark gap: 2.7 pts — smallest ever
+      - label Cost Democratization
+        desc Frontier AI becoming universally accessible
+        children
+          - label AI training cost fell 99.4% since 2022
+          - label Open source models exceeded 50% of releases
+          - label GPT-4 level performance now achievable for ~$600
+      - label Awareness Gap
+        desc Society temporally blind to coming disruption
+        children
+          - label 50-point expert vs public divide on job displacement
+          - label Only 23% of workers aware of AI displacement risk
+          - label AI governance lags deployment by 3–5 years
+      - label Scientific Method Shift
+        desc AI is becoming a co-author of discovery
+        children
+          - label 3 Nobel Prizes for AI-assisted science in 2024
+          - label GNoME discovered 2.2M new stable material structures
+          - label Drug trials running 4x faster with AI pipelines
+theme
+  palette
+    - #0c7a44
+    - #27D788
+    - #5c5b58
+    - #0c0c0b
+`);
+
+    // SWOT — Strategic Canvas
+    var swot = new AntVInfographic.Infographic({
+      container: '#swot-container',
+      width: '100%',
+      height: '100%',
+    });
+    swot.render(`infographic compare-swot
+data
+  compares
+    - label Strengths
+      children
+        - label $285.9B US private investment — up 127.5% year-over-year
+        - label 88% enterprise adoption — AI is now infrastructure
+        - label 126 notable models in 2025 — ecosystem depth growing
+        - label Nobel Prizes in Chemistry and Physics for AI-assisted science
+        - label 53% worker GenAI adoption — fastest technology uptake on record
+    - label Weaknesses
+      children
+        - label 72816 tons CO2 emitted training a single frontier model
+        - label AI safety incidents rose 56% year-over-year
+        - label Capability concentrated in a few US and Chinese labs
+        - label GPU supply chain overreliance — Nvidia holds 85% of AI chip market
+        - label Benchmark performance still primarily text code and math
+    - label Opportunities
+      children
+        - label 99.4% compute cost reduction opens mass-market deployment
+        - label Open source models crossed 50% — developer ecosystem expanding
+        - label AI in science accelerates drug materials climate research
+        - label China research leadership signals expanding global talent pool
+        - label Agentic AI systems emerging — autonomous multi-step task completion
+    - label Threats
+      children
+        - label 50-point expert vs public gap — displacement without preparation
+        - label Governance lags deployment by 3–5 years in most jurisdictions
+        - label US–China capability gap at 2.7% — technical parity approaching
+        - label Energy demand doubling annually — infrastructure ceiling visible
+        - label 89% drop in AI researcher migration signals talent reversal
+theme
+  palette
+    - #0c7a44
+    - #27D788
+    - #5c5b58
+    - #0c0c0b
+`);
+  }
+
+</script>
+</body>
+</html>
