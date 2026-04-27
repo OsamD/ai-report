@@ -4,6 +4,16 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>AI INDEX 2026 — Intelligence in Motion</title>
+  <script>/* Progressive-enhancement flag: marks that JS is running so animated CSS rules apply.
+  Without JS (sandboxed previews, e-mail previews, content blockers...) every section
+  falls back to a static, fully visible layout instead of an empty page. */
+  document.documentElement.classList.add('js-on');</script>
+  <noscript><style>
+    /* JS disabled: reveal everything that would otherwise stay at opacity:0 */
+    [style*="opacity:0"], [style*="opacity: 0"] { opacity: 1 !important; }
+    .bar-fill[data-w]    { width: attr(data-w  %) !important; }
+    .sector-fill[data-sw]{ width: attr(data-sw %) !important; }
+  </style></noscript>
   <script>/*!
  * GSAP 3.12.2
  * https://greensock.com
@@ -664,6 +674,73 @@ https://www.w3ctech.com/topic/2226`));let O=_(...$);return O.postcssPlugin=x,O.p
       --dark-gold: #0c7a44;   /* same as accent */
       --subtle:    #c8c7c4;   /* borders/rules only */
     }
+
+    /* ════════════════════════════════════════════════════════════════════
+       NO-JS / RESTRICTED-JS FALLBACK
+       When this file is opened in a context where scripts are blocked
+       (sandboxed previews in Slack, Outlook, Drive, Notion, some
+       corporate webmails…), the .js-on class is never added and every
+       element that would normally be revealed by GSAP stays visible.
+       ════════════════════════════════════════════════════════════════════ */
+    html:not(.js-on) [style*="opacity:0"],
+    html:not(.js-on) [style*="opacity: 0"]   { opacity: 1 !important; }
+
+    html:not(.js-on) .cover-eye,
+    html:not(.js-on) .cover-qm,
+    html:not(.js-on) .cover-qt,
+    html:not(.js-on) .cover-attr,
+    html:not(.js-on) .cover-scope,
+    html:not(.js-on) .cover-scroll,
+    html:not(.js-on) .sec-num,
+    html:not(.js-on) .sec-title,
+    html:not(.js-on) .race-intro,
+    html:not(.js-on) .div-intro,
+    html:not(.js-on) .perc-grid,
+    html:not(.js-on) .gap-callout,
+    html:not(.js-on) .invest-chart-wrap,
+    html:not(.js-on) .bench-area,
+    html:not(.js-on) .bar-row,
+    html:not(.js-on) .cmp-side,
+    html:not(.js-on) .adopt-hero,
+    html:not(.js-on) .sector-hdr,
+    html:not(.js-on) .sector-row,
+    html:not(.js-on) .proj-item,
+    html:not(.js-on) .takeaways,
+    html:not(.js-on) .close-qm,
+    html:not(.js-on) .close-qt,
+    html:not(.js-on) .close-attr,
+    html:not(.js-on) .close-footer,
+    html:not(.js-on) .traj-year,
+    html:not(.js-on) .traj-event,
+    html:not(.js-on) .sci-cell,
+    html:not(.js-on) .sci-bt,
+    html:not(.js-on) .sbt,
+    html:not(.js-on) .rec-area,
+    html:not(.js-on) .rec-item,
+    html:not(.js-on) .metric-cell,
+    html:not(.js-on) [data-mc],
+    html:not(.js-on) [data-sr],
+    html:not(.js-on) [data-scc],
+    html:not(.js-on) [data-sbt],
+    html:not(.js-on) [data-rec] {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+    /* Bars are filled by JS animation; show their final width when JS isn't available */
+    html:not(.js-on) .bar-fill[data-w="18"]    { width: 18% !important; }
+    html:not(.js-on) .bar-fill[data-w="22"]    { width: 22% !important; }
+    html:not(.js-on) .bar-fill[data-w="27"]    { width: 27% !important; }
+    html:not(.js-on) .bar-fill[data-w="31"]    { width: 31% !important; }
+    html:not(.js-on) .sector-fill[data-sw="65"] { width: 65% !important; }
+    html:not(.js-on) .sector-fill[data-sw="72"] { width: 72% !important; }
+    html:not(.js-on) .sector-fill[data-sw="79"] { width: 79% !important; }
+    html:not(.js-on) .sector-fill[data-sw="86"] { width: 86% !important; }
+    html:not(.js-on) .sector-fill[data-sw="91"] { width: 91% !important; }
+    html:not(.js-on) .sector-fill[data-sw="96"] { width: 96% !important; }
+    html:not(.js-on) .rule-h      { opacity: 0.25 !important; }
+    /* Mind-map / SWOT containers contain nothing without JS — collapse them */
+    html:not(.js-on) #mindmap-container,
+    html:not(.js-on) #swot-container { display: none !important; }
 
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -1796,37 +1873,37 @@ https://www.w3ctech.com/topic/2226`));let O=_(...$);return O.postcssPlugin=x,O.p
 
     <div class="metric-cell" data-mc>
       <p class="metric-lbl">GenAI Adoption</p>
-      <p class="metric-val" data-count="53" data-suffix="%">0<span class="suf">%</span></p>
+      <p class="metric-val" data-count="53" data-suffix="%">53<span class="suf">%</span></p>
       <p class="metric-ctx">of workers adopted Generative AI in three years — the fastest technology adoption on record</p>
     </div>
 
     <div class="metric-cell" data-mc>
       <p class="metric-lbl">US Private AI Investment</p>
-      <p class="metric-val" data-count="285.9" data-prefix="$" data-suffix="B">$0<span class="suf">B</span></p>
+      <p class="metric-val" data-count="285.9" data-prefix="$" data-suffix="B">$285.9<span class="suf">B</span></p>
       <p class="metric-ctx">United States leads all nations, up +127.5% year-over-year from 2024</p>
     </div>
 
     <div class="metric-cell" data-mc>
       <p class="metric-lbl">Enterprise AI Adoption</p>
-      <p class="metric-val" data-count="88" data-suffix="%">0<span class="suf">%</span></p>
+      <p class="metric-val" data-count="88" data-suffix="%">88<span class="suf">%</span></p>
       <p class="metric-ctx">of organizations globally now use AI in at least one core business function</p>
     </div>
 
     <div class="metric-cell" data-mc>
       <p class="metric-lbl">Consumer Surplus</p>
-      <p class="metric-val" data-count="172" data-prefix="$" data-suffix="B">$0<span class="suf">B</span></p>
+      <p class="metric-val" data-count="172" data-prefix="$" data-suffix="B">$172<span class="suf">B</span></p>
       <p class="metric-ctx">estimated annual value delivered to consumers through AI-enabled products and services</p>
     </div>
 
     <div class="metric-cell" data-mc>
       <p class="metric-lbl">US–China Benchmark Gap</p>
-      <p class="metric-val" data-count="2.7" data-suffix="%">0<span class="suf">%</span></p>
+      <p class="metric-val" data-count="2.7" data-suffix="%">2.7<span class="suf">%</span></p>
       <p class="metric-ctx">separates top US and Chinese frontier models — the smallest differential ever recorded</p>
     </div>
 
     <div class="metric-cell" data-mc>
       <p class="metric-lbl">FDA AI-Approved Devices</p>
-      <p class="metric-val" data-count="258">0</p>
+      <p class="metric-val" data-count="258">258</p>
       <p class="metric-ctx">approved medical AI devices — 2.5× the count from 2020; 83% reduction in physician note-writing time</p>
     </div>
 
@@ -1999,7 +2076,7 @@ https://www.w3ctech.com/topic/2226`));let O=_(...$);return O.postcssPlugin=x,O.p
   <span class="rule-h" aria-hidden="true" role="presentation" aria-hidden="true" role="presentation" id="adopt-rule" style="opacity:0;"></span>
 
   <div class="adopt-hero" id="adopt-hero">
-    <span class="adopt-big" id="adopt-ctr">0</span>
+    <span class="adopt-big" id="adopt-ctr">88</span>
     <div class="adopt-meta">
       <p class="adopt-meta-title">Percent of organizations now using AI</p>
       <p class="adopt-meta-sub">Up from 20% in 2017. The inflection point was 2022. The acceleration continues.</p>
@@ -2064,25 +2141,25 @@ https://www.w3ctech.com/topic/2226`));let O=_(...$);return O.postcssPlugin=x,O.p
 
     <div class="sci-cell" data-scc>
       <p class="sci-lbl">Notable AI Models Released</p>
-      <p class="sci-num" data-count="126">0</p>
+      <p class="sci-num" data-count="126">126</p>
       <p class="sci-desc">In 2025 alone — up from 98 in 2024. 40 from US labs, 15 from China. Open-source share crossed 50% for the first time.</p>
     </div>
 
     <div class="sci-cell" data-scc>
       <p class="sci-lbl">Compute Cost Reduction</p>
-      <p class="sci-num" data-count="99.4" data-suffix="%">0<span class="sci-suf">%</span></p>
+      <p class="sci-num" data-count="99.4" data-suffix="%">99.4<span class="sci-suf">%</span></p>
       <p class="sci-desc">Cost to achieve GPT-3.5-level performance fell 99.4% since 2022 — from ~$100K to ~$600. Inference is now essentially free at scale.</p>
     </div>
 
     <div class="sci-cell" data-scc>
       <p class="sci-lbl">AI Research Papers (Annual)</p>
-      <p class="sci-num" data-count="242" data-suffix="K">0<span class="sci-suf">K</span></p>
+      <p class="sci-num" data-count="242" data-suffix="K">242<span class="sci-suf">K</span></p>
       <p class="sci-desc">China now produces 40% of global AI research by volume and has surpassed the US in top-venue citations for the first time.</p>
     </div>
 
     <div class="sci-cell" data-scc>
       <p class="sci-lbl">Scientific Milestones</p>
-      <p class="sci-num" data-count="3">0</p>
+      <p class="sci-num" data-count="3">3</p>
       <p class="sci-desc">Nobel Prizes awarded for AI-assisted science in 2024: Chemistry (AlphaFold 3), Physics (neural networks). A turning point in the scientific method.</p>
     </div>
 
